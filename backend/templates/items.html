@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block page_title %}Publicaciones{% endblock %}
+{% block page_subtitle %}Listado de items con búsqueda rápida y edición puntual{% endblock %}
+
+{% block content %}
+<section class="toolbar">
+  <div class="toolbar-left">
+    <label class="field">
+      <span class="field-label">Seller</span>
+      <select id="sellerSelect" class="field-control"></select>
+    </label>
+    <label class="field">
+      <span class="field-label">Buscar</span>
+      <input id="searchText" class="field-control" placeholder="Título o ID de publicación">
+    </label>
+    <label class="field">
+      <span class="field-label">Estado</span>
+      <select id="statusFilter" class="field-control">
+        <option value="">Todos</option>
+        <option value="active">Activos</option>
+        <option value="paused">Pausados</option>
+        <option value="closed">Finalizados</option>
+      </select>
+    </label>
+    <button class="btn btn-primary" onclick="loadItems()">Buscar</button>
+  </div>
+  <div class="toolbar-right">
+    <button class="btn btn-ghost">Exportar CSV (futuro)</button>
+  </div>
+</section>
+
+<section class="card">
+  <header class="card-header">
+    <div>
+      <h2 class="card-title">Publicaciones</h2>
+      <p class="card-subtitle">Resultados de la búsqueda</p>
+    </div>
+    <div class="card-meta">
+      <span id="items-count" class="badge">0 resultados</span>
+    </div>
+  </header>
+  <div class="table-wrapper">
+    <table class="table" id="itemsTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th>Estado</th>
+          <th style="width:120px;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="6" class="muted">No hay datos todavía. Elegí un seller y buscá.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/items.js"></script>
+{% endblock %}

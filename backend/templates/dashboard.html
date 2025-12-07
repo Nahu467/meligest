@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block page_title %}Dashboard general{% endblock %}
+{% block page_subtitle %}Resumen de cuenta, estado de jobs y laboratorio de revives{% endblock %}
+
+{% block content %}
+<section class="grid grid-4">
+  <article class="card metric-card" id="card-vendedor">
+    <header>
+      <span class="metric-label">Estado del vendedor</span>
+      <span class="metric-pill pill-green" id="vendedor-status-pill">Desconocido</span>
+    </header>
+    <div class="metric-main">
+      <div class="metric-value" id="vendedor-nickname">–</div>
+      <div class="metric-meta">
+        <span id="vendedor-id">ID: —</span>
+        <span id="vendedor-cred">Tokens: —</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card metric-card">
+    <header>
+      <span class="metric-label">Visitas últimas 24h</span>
+      <span class="metric-pill pill-blue">Laboratorio</span>
+    </header>
+    <div class="metric-main">
+      <div class="metric-value" id="metric-visitas">0</div>
+      <div class="metric-meta">
+        <span id="metric-visitas-delta">vs. día anterior: –</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card metric-card">
+    <header>
+      <span class="metric-label">Publicaciones activas</span>
+      <span class="metric-pill pill-purple">Inventario</span>
+    </header>
+    <div class="metric-main">
+      <div class="metric-value" id="metric-activos">0</div>
+      <div class="metric-meta">
+        <span id="metric-pausados">Pausadas: –</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="card metric-card">
+    <header>
+      <span class="metric-label">Candidatas a revive</span>
+      <span class="metric-pill pill-orange">0 visitas X días</span>
+    </header>
+    <div class="metric-main">
+      <div class="metric-value" id="metric-revive">0</div>
+      <div class="metric-meta">
+        <span id="metric-revive-reglas">Regla actual: 12 días / 3 repub.</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="grid grid-2" style="margin-top:1.5rem;">
+  <article class="card">
+    <header class="card-header">
+      <div>
+        <h2 class="card-title">Estado de jobs</h2>
+        <p class="card-subtitle">Tokens, items, visitas y revive automático</p>
+      </div>
+    </header>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Job</th>
+          <th>Última ejecución</th>
+          <th>Próxima</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="jobs-table-body">
+        <tr><td colspan="4" class="muted">(placeholder visual, la info real la vamos cargando después)</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="card">
+    <header class="card-header">
+      <div>
+        <h2 class="card-title">Actividad reciente</h2>
+        <p class="card-subtitle">Últimos eventos del sistema</p>
+      </div>
+    </header>
+    <ul class="timeline" id="timeline-log">
+      <li class="timeline-item">
+        <span class="dot dot-green"></span>
+        <div class="timeline-content">
+          <div class="timeline-title">Panel iniciado</div>
+          <div class="timeline-meta">Esperando primera sincronización...</div>
+        </div>
+      </li>
+    </ul>
+  </article>
+</section>
+
+<section class="card" style="margin-top:1.5rem;">
+  <header class="card-header">
+    <div>
+      <h2 class="card-title">Top publicaciones (placeholder)</h2>
+      <p class="card-subtitle">Luego conectamos esto a las visitas reales</p>
+    </div>
+  </header>
+  <div class="chip-row">
+    <span class="chip">Ranking por visitas</span>
+    <span class="chip">Caída de exposición</span>
+    <span class="chip">0 visitas 12 días</span>
+  </div>
+  <p class="muted" style="margin-top:0.75rem;">
+    Esta sección es visual por ahora, para que el dashboard no se vea vacío ni deprimente.
+    Cuando tengamos datos reales de tu cuenta vamos a poblarla con info real.
+  </p>
+</section>
+{% endblock %}
